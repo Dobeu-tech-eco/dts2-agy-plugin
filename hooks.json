@@ -1,0 +1,11 @@
+{
+  "dts2-auto-sync": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python ./scripts/auto_sync.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
