@@ -1,16 +1,16 @@
 ---
 name: sdk
 description: Set up and run the dts2 pipeline headless with the Claude Agent SDK (Python) for CI, cron, servers or WSL, with an API key, key command or existing login, plus optional Codex or Gemini review. Use to run the harness headless, in CI, or with a key.
-file_names:
-    - SKILL.md
+disable-model-invocation: true
 ---
+
 # SDK — headless runner
 
-Runner: `${CLAUDE_PLUGIN_ROOT}/sdk/dts2-run.py`. It reuses this plugin's agent files, so headless and interactive runs follow the same rules.
+Runner: `$PLUGIN_ROOT/sdk/dts2-run.py`. It reuses this plugin's agent files, so headless and interactive runs follow the same rules.
 
 ## 1. Install
 - Python 3.10+ and the Claude Code CLI must be installed; the Agent SDK drives it.
-- `python3 -m pip install -r "${CLAUDE_PLUGIN_ROOT}/sdk/requirements.txt"` (on Debian/Ubuntu system Python, use a venv or add `--break-system-packages`).
+- `python3 -m pip install -r "$PLUGIN_ROOT/sdk/requirements.txt"` (on Debian/Ubuntu system Python, use a venv or add `--break-system-packages`).
 
 ## 2. Pick authentication (first match wins, keys are never printed or saved)
 On your own machine the existing login (subscription) is the default; an exported `ANTHROPIC_API_KEY` takes precedence and bills per use, so unset it for subscription runs. CI uses an API key.
@@ -23,7 +23,7 @@ Help the user set exactly one of these. Never write a key into a file in the rep
 
 ## 3. Run
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/sdk/dts2-run.py" "<task>" --repo <path> [--yes] [--ship] [--live-only] [--second-opinion codex|gemini]
+python3 "$PLUGIN_ROOT/sdk/dts2-run.py" "<task>" --repo <path> [--yes] [--ship] [--live-only] [--second-opinion codex|gemini]
 ```
 - Without `--yes` it stops after the plan and asks for approval on stdin.
 - `--yes` approves only the plan checkpoint. It is for CI on a throwaway branch only; say so if the user wants it anywhere else.

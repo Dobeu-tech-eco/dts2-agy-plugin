@@ -1,42 +1,49 @@
-# DTS2 Harness & Marketplace Plugin for Antigravity
+# DH — Antigravity Plugin (Generated Surface)
 
-Portable Antigravity plugin bundling the **Dobeu Tech Solutions DTS2** harness:
-- **`dts2-onboard`** skill (Antigravity live-sync + Claude Code + Grok Build onboarding, with evals)
-- **30 DTS2 workflow skills** (`go`, `setup`, `run`, `dpp`, `dpp-full`, `autopilot`, `fullauto`, `ship`, `check-in`, `pr-sweep`, `repo-sweep`, `onboard`, `dts2-marketplace`, `action-items`, `ask-expert`, `composio`, `cooldown`, `evolve`, `feature`, `find-skills`, `fleet`, `gtm`, `incidents`, `knowledge`, `learn`, `loop`, `machine-prep`, `model`, `sdk`, `steer`)
-- **Always-on rules** (`rules/AGENTS.md`) for marketplace sync + Dobeu Tech ecosystem standards
-- **Automatic GitHub sync** (`hooks.json` + `scripts/auto_sync.py`) that fast-forwards the plugin on `SessionStart` (throttled to every 30 minutes)
+> Generated from `https://github.com/Dobeu-tech-eco/dts2-market` (`plugins/dts2-runtime/`) by `scripts/agy_surface.py`. Do not edit this repository by hand; open changes against `dts2-market` and regenerate.
 
----
+**DTS2: Init to Ship Auto Agent Orchestrator** (`dh` v8.1.0) for Google Antigravity.
 
-## Brand-New Machine Setup (One Command, Zero Attachments)
+## For people
 
-After signing into your Google / Antigravity account on a new machine, run **one** command to clone the repo, register it across your user profile (`~/.gemini/config/plugins.json`), and enable automatic GitHub sync:
+Install this plugin in Google Antigravity using the macOS/Linux or Windows commands in [Install](#install), restart Antigravity, and start with `/dh:onboard` or `/dh:setup` in your repository.
+
+## For agents
+
+- This entire folder (`plugins/dts2-agy/`) is generated from `plugins/dts2-runtime/` by `plugins/dts2-runtime/scripts/agy_surface.py`. Never edit generated files here by hand; edit the source under `plugins/dts2-runtime/` and regenerate.
+- Guarded by `python3 plugins/dts2-runtime/scripts/agy_surface.py --check` and `plugins/dts2-runtime/tests/test_agy_surface.py`.
+
+## What is included
+
+- **30 skills + all phase/mode guides** under `skills/` (invoked as `/dh:<skill>`)
+- **8 specialized subagents** under `agents/` (`dh-lead`, `dh-builder`, `dh-fixer`, `dh-reviewer`, `dh-verifier`, `dh-scout`, `dh-auditor`, `dh-incident-reviewer`) using valid Antigravity tool names
+- **Cross-platform lifecycle hooks** at `hooks.json` (`hooks/agy_dispatch.py`) covering `SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, and `Stop` with strict camelCase protojson and fail-safe exit-0 behavior
+- **Full runtime scripts, templates, profiles, and docs** under `scripts/`, `templates/`, `profiles/`, and `docs/`
+- **Plugin rules** under `rules/AGENTS.md`
+
+## Install
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/Dobeu-tech-eco/dts2-agy-plugin.git "$HOME/.gemini/config/plugins/dh"
+bash "$HOME/.gemini/config/plugins/dh/scripts/bootstrap.sh"
+```
 
 ### Windows (PowerShell)
+
 ```powershell
 irm https://raw.githubusercontent.com/Dobeu-tech-eco/dts2-agy-plugin/main/scripts/bootstrap.ps1 | iex
 ```
 
-### macOS / Linux (Bash)
-```bash
-curl -fsSL https://raw.githubusercontent.com/Dobeu-tech-eco/dts2-agy-plugin/main/scripts/bootstrap.sh | bash
-```
+Both bootstrap scripts install into `~/.gemini/config/plugins/dh` and remove any legacy `~/.gemini/config/plugins/dts2` directory automatically. On `SessionStart`, `scripts/auto_sync.py` safely fast-forwards the checkout (at most once every 30 minutes).
 
-> **Alternative (snapshot install via `agy` CLI):**
-> ```bash
-> agy plugin install https://github.com/Dobeu-tech-eco/dts2-agy-plugin
-> ```
-> Note: `agy plugin install` installs a static snapshot. The bootstrap script above links `~/.gemini/config/plugins.json` directly to a local git clone so `scripts/auto_sync.py` keeps every skill updated automatically whenever you push to GitHub.
+## Quick start
 
----
+1. Restart Antigravity after bootstrapping.
+2. Run `/dh:onboard` or `/dh:setup` in your repository.
+3. Run `/dh:run <task>` or `/dh:feature <goal>` to plan, build, review, and deliver a pull request with a change receipt.
 
-## First-Time Publish to GitHub (From This Machine)
+## License
 
-```bash
-cd C:\Users\JeremyWilliams\.gemini\antigravity\scratch\dts2-agy-plugin
-git remote add origin https://github.com/Dobeu-tech-eco/dts2-agy-plugin.git
-git branch -M main
-git push -u origin main
-```
-
-Once pushed, any new machine can sync with the one-liner above—no zip files or manual copying required.
+MIT — Dobeu Tech Solutions LLC. Source and issue tracker: https://github.com/Dobeu-tech-eco/dts2-market.

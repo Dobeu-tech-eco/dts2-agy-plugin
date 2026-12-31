@@ -1,12 +1,11 @@
 ---
 name: loop
-description: Research one role instruction on a frozen receipt batch with fixed token and time caps, one metric, and mechanical keep or revert. Proposes improvements for dt:ship; never approves effects.
-file_names:
-    - SKILL.md
+description: "Improve one role instruction by measured experiment. Replays past receipts under fixed token and time caps and keeps a change only if one metric improves. Proposes it for dts2:deliver; never approves effects."
 ---
+
 # Loop — bounded research on one role
 
-`/dt:loop <experiment.json>` follows [Karpathy's autoresearch README](https://github.com/karpathy/autoresearch): one editable `train.py`, 5 minutes per training run, one metric (`val_bpb`, lower is better), then keep or discard. Here the editable surface is **one role-instruction file**, and a frozen receipt replay replaces training. This is an instruction workflow, not a bundled experiment runner. Do not claim enforcement from this document alone.
+`/dh:loop <experiment.json>` follows [Karpathy's autoresearch README](https://github.com/karpathy/autoresearch): one editable `train.py`, 5 minutes per training run, one metric (`val_bpb`, lower is better), then keep or discard. Here the editable surface is **one role-instruction file**, and a frozen receipt replay replaces training. This is an instruction workflow, not a bundled experiment runner. Do not claim enforcement from this document alone.
 
 ## 1. Define and freeze the series
 
@@ -48,19 +47,21 @@ The event sequence is `started` → `decision` → `finalized`. Keep previous ev
 
 ## 5. Propose through existing gates
 
-Report attempted/valid/invalid counts, incumbent delta on this frozen batch, hashes, ledger location, model/auth used, and any stopped condition. Improvement on this batch is not a general performance claim. A kept change remains a research proposal. The loop **never self-approves** gated effects, changes `merge_policy` or approvals, votes for itself, merges, pushes to protected branches, deploys, or enables production integrations. Hand the proposal and audit trail to `/dt:ship`; its review, CI and receipt gates and the standing `merge_policy` decide publication and merge. `auto-when-green` applies only through those existing gates, never because this metric improved.
+Report attempted/valid/invalid counts, incumbent delta on this frozen batch, hashes, ledger location, model/auth used, and any stopped condition. Improvement on this batch is not a general performance claim. A kept change remains a research proposal. The loop **never self-approves** gated effects, changes `merge_policy` or approvals, votes for itself, merges, pushes to protected branches, deploys, or enables production integrations. Hand the proposal and audit trail to `/dh:deliver`; its review, CI and receipt gates and the standing `merge_policy` decide publication and merge. `auto-when-green` applies only through those existing gates, never because this metric improved.
 
 ## 6. Gap research
 
-A second mode of this loop looks for gaps instead of tuning a role. It reuses this research step and adds no agent. It runs before the roadmap is locked, after a section ships, and during `/dt:learn`.
+A second mode of this loop looks for gaps instead of tuning a role. It reuses this research step and adds no agent. It runs before the roadmap is locked, after a section ships, and during `/dh:learn`.
 
-Read `.harness/end-state.md` and look for missing sections, missing acceptance criteria and useful features. Record each finding with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gap_research.py" <repo> add --kind section|criterion --lane <component> --text "<suggestion>" [--why "<reason>"] [--source loop|learn|checkpoint] [--needs-service]`. Rows go to `.harness/research/gaps.jsonl` as `G-N`. A suggestion that needs a paid service, account, sign-up or API key is stored as `escalated`, and the script adds a Decisions action item for the owner. Do not apply it.
+Read `.harness/end-state.md` and look for missing sections, missing acceptance criteria and useful features. Record each finding with `python3 "$PLUGIN_ROOT/scripts/gap_research.py" <repo> add --kind section|criterion --lane <component> --text "<suggestion>" [--why "<reason>"] [--source loop|learn|checkpoint] [--needs-service]`. Rows go to `.harness/research/gaps.jsonl` as `G-N`. A suggestion that needs a paid service, account, sign-up or API key is stored as `escalated`, and the script adds a Decisions action item for the owner. Do not apply it.
 
-Use `list [--status proposed|escalated|applied|rejected]` to read the rows. `apply <id>` writes a proposed row into the end state and prints the old and new scope keys. `reject <id> --reason "<why>"` closes one. Apply a proposed row only while the roadmap is not locked yet, or when the owner says to. Applying changes the scope key, so the roadmap needs a new lock: show the new key to the owner and let `/dt:go` handle the lock. Gap research never runs `lock-roadmap` itself. When unsure whether a suggestion needs a paid service, pass `--needs-service`. Token spend is not a reason to skip a pass.
+A gap-research pass that needs a model call runs it in the one background research slot, never in a foreground seat's place: `model_call.py` admits at most one research slot, zero when `max_model_calls` is 1 or less, and only when no foreground call is queued, without ever waiting for a slot. A pass that is not admitted queues its proposal for the head — the row names what to look at, and the head runs it in a later pass — instead of blocking or waiting.
+
+Use `list [--status proposed|escalated|applied|rejected]` to read the rows. `apply <id>` writes a proposed row into the end state and prints the old and new scope keys. `reject <id> --reason "<why>"` closes one. Apply a proposed row only while the roadmap is not locked yet, or when the owner says to. Applying changes the scope key, so the roadmap needs a new lock: show the new key to the owner and let `/dh:go` handle the lock. Gap research never runs `lock-roadmap` itself. When unsure whether a suggestion needs a paid service, pass `--needs-service`. Token spend is not a reason to skip a pass.
 
 ## 7. Completeness loop
 
 This is separate from the role-research loop above. It checks that nothing is missing, and it runs at two points.
 
-1. Setup pass, before the roadmap lock: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/gap_research.py" . pass`. Every gap it records needs a disposition (`resolve` or `reject`) before `lock-roadmap` will run.
-2. PR-end check, before merge is requested: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/pr_loop.py" --repo . check --base origin/main --file-items`. Anything newly missing is fixed in the PR or filed as an action item, never dropped. Both outputs go in the PR body under `## Loop gate`.
+1. Setup pass, before the roadmap lock: `python3 -I "$PLUGIN_ROOT/scripts/gap_research.py" . pass`. Every gap it records needs a disposition (`resolve` or `reject`) before `lock-roadmap` will run. Then answer the trap question: which choice on this roadmap looks tempting but is probably a trap, and why? Record a real one with `python3 -I "$PLUGIN_ROOT/scripts/gap_research.py" . trap --text "<choice>" --why "<reason>"`; it needs a disposition like any other gap, so run the pass again after recording it. If you find none, say what you checked.
+2. PR-end check, before merge is requested: `python3 -I "$PLUGIN_ROOT/scripts/pr_loop.py" --repo . check --base origin/main --file-items`. Anything newly missing is fixed in the PR or filed as an action item, never dropped. Both outputs go in the PR body under `## Loop gate`.

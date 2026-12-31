@@ -1,21 +1,24 @@
 {
-  "name": "dts2",
-  "displayName": "DTS2 Harness & Marketplace",
-  "version": "1.1.0",
-  "description": "Dobeu Tech Solutions DTS2 agentic harness and marketplace bundle for Antigravity: includes dts2-onboard, 30 DTS2 workflow skills, 8 specialist agents, cross-platform policy/sync hooks, harness & ecosystem rules, and one-command new-machine bootstrap.",
-  "logo": "assets/logo.svg",
+  "name": "dh",
+  "version": "8.1.0",
+  "displayName": "DTS2: Init to Ship Auto Agent Orchestrator (DH)",
+  "description": "Init-to-ship multi-agent orchestration harness for Antigravity: 30 /dh:* skills, 8 specialized dh-* subagents, cross-platform safety hooks (merge guard, policy gate, typed merge approvals, PR receipts, context guard), and runtime scripts.",
   "author": {
-    "name": "Dobeu Tech Solutions",
-    "url": "https://github.com/Dobeu-tech-eco"
+    "name": "Dobeu Tech Solutions LLC",
+    "url": "https://dobeu.net"
   },
-  "homepage": "https://github.com/Dobeu-tech-eco/dts2-agy-plugin",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Dobeu-tech-eco/dts2-agy-plugin.git"
-  },
-  "suggestedPrompts": [
-    "Onboard this machine to the DTS2 marketplace and verify sync",
-    "Run /dt:go status or check-in on my current repository",
-    "Set up a brand-new machine with my full DTS2 plugin and skills"
+  "license": "MIT",
+  "homepage": "https://dobeu.net",
+  "repository": "https://github.com/Dobeu-tech-eco/dts2-agy-plugin",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "agent-sdk",
+    "antigravity",
+    "dh",
+    "harness",
+    "monorepo",
+    "multi-agent",
+    "pipeline",
+    "wsl"
   ]
 }

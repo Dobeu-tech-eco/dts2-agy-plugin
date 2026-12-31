@@ -1,17 +1,17 @@
 ---
 name: composio
 description: Connect Composio so agents reach 1000+ apps through one connection, cache the toolkit map, and offer to disable plugins, MCP servers and skills Composio already covers. Use to set up Composio or trim overlapping tools.
-file_names:
-    - SKILL.md
+disable-model-invocation: true
 ---
+
 # Composio — one connection for app tools
 
-Composio is a third-party tools integration. Memory stays in the knowledge store (`/dt:knowledge`), never in Composio. Credentials are never read, printed or pasted: the CLI keeps them in its own secure config (`~/.composio`). Prune means disable or archive with a backup, never delete.
+Composio is a third-party tools integration. Memory stays in the knowledge store (`/dh:knowledge`), never in Composio. Credentials are never read, printed or pasted: the CLI keeps them in its own secure config (`~/.composio`). Prune means disable or archive with a backup, never delete.
 
-All commands: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/composio-setup.py" <command>`. Each prints one JSON object. Exit 2 means a usage error or a missing binary; show the `hint`.
+All commands: `python3 -I "$PLUGIN_ROOT/scripts/composio-setup.py" <command>`. Each prints one JSON object. Exit 2 means a usage error or a missing binary; show the `hint`.
 
 ## 1. Account question
-Ask exactly one yes/no question with AskUserQuestion: "Do you have a Composio account?"
+Ask exactly one yes/no question with ask_question: "Do you have a Composio account?"
 - **No**: write one paragraph. Composio gives agents one authenticated connection to 1000+ apps (GitHub, Slack, Gmail, Notion, Linear and more), with search, parallel execution and a remote workbench, so you stop installing a separate plugin or MCP server per app. Give the signup link https://composio.dev. Run `composio-setup.py decide --account no` and stop.
 - **Yes**: continue.
 
@@ -33,7 +33,7 @@ Run `composio-setup.py map` (full toolkit catalogue and connected accounts, save
 
 ## 5. Find overlap
 1. Run `composio-setup.py overlap` (add `--all` to cover every toolkit, not only connected ones).
-2. Run the `/dt:machine-prep` flow's audit and plan (steps 2 and 3 of that skill) so the budget view and the Composio view agree. If a roster is already confirmed, `context_scrub.py plan` (setup Round 2d) shows duplicates across the rostered agents; do not dedupe plugins or agents before then.
+2. Run the `/dh:machine-prep` flow's audit and plan (steps 2 and 3 of that skill) so the budget view and the Composio view agree. If a roster is already confirmed, `context_scrub.py plan` (setup Round 2d) shows duplicates across the rostered agents; do not dedupe plugins or agents before then.
 3. Show one combined list: skills, plugins and MCP servers Composio already covers, each with kind, id, toolkit and scope, plus the `kept` entries and why (Composio itself, `dts2`, the blueprint `requiredByHarness` keep, `.harness/keep.yaml` plugins).
 
 ## 6. Approval gate
@@ -46,7 +46,7 @@ On yes run `composio-setup.py disable --ids a,b --dry-run`, show it, then run it
 3. Use `COMPOSIO_MULTI_EXECUTE_TOOL` for independent calls (up to 50 per call); run dependent calls in sequence.
 4. Use `COMPOSIO_REMOTE_WORKBENCH` or `COMPOSIO_REMOTE_BASH_TOOL` for bulk, large or file-based results. Each call has a 180 s limit, so checkpoint to `/mnt/files/` between calls.
 5. Never run the plugin and a hosted MCP server for Composio at the same time.
-6. Memory stays with the knowledge store (`/dt:knowledge`); Composio is a tools integration only.
+6. Memory stays with the knowledge store (`/dh:knowledge`); Composio is a tools integration only.
 
 ## Guardrails
 - Never read, print, copy or write API keys or the `~/.composio` contents.
