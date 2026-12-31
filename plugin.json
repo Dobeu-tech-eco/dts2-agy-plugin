@@ -1,8 +1,8 @@
 {
   "name": "dts2",
   "displayName": "DTS2 Harness & Marketplace",
-  "version": "1.0.0",
-  "description": "Dobeu Tech Solutions DTS2 agentic harness and marketplace bundle for Antigravity: includes dts2-onboard, all 30 DTS2 workflow skills, ecosystem standards, one-command new-machine bootstrap, and automatic GitHub sync.",
+  "version": "1.1.0",
+  "description": "Dobeu Tech Solutions DTS2 agentic harness and marketplace bundle for Antigravity: includes dts2-onboard, 30 DTS2 workflow skills, 8 specialist agents, cross-platform policy/sync hooks, harness & ecosystem rules, and one-command new-machine bootstrap.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Dobeu Tech Solutions",

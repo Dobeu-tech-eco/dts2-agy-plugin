@@ -5,6 +5,25 @@
         "type": "command",
         "command": "python ./scripts/auto_sync.py",
         "timeout": 15
+      },
+      {
+        "type": "command",
+        "command": "python ./hooks/session_context.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "dts2-policy-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./hooks/policy_gate.py",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
